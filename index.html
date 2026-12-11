@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<title>CreditBridge — Make Every Transaction Count</title>
+<meta name="description" content="CreditBridge turns everyday business activity into a clearer, explainable picture of financial readiness. Concept prototype with demo data only. Not a credit score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+<body>
+<!-- ============ NAV ============ -->
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="CreditBridge home">
+      <svg width="34" height="24" viewBox="0 0 34 24" fill="none" aria-hidden="true"><path d="M2 20 Q17 2 32 20" stroke="#10B981" stroke-width="3" stroke-linecap="round"/><path d="M2 20 H32" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round"/><path d="M9 13.5 V20 M17 10 V20 M25 13.5 V20" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>Credit<em>Bridge</em></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#gap">The Gap</a>
+      <a href="#how">How It Works</a>
+      <a href="#demo">Demo Dashboard</a>
+      <a href="#indicator">The Indicator</a>
+      <a href="#trust">Trust</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#demo" class="nav-cta">Try the Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ 1 · HERO (#top, 3D canvas #bridge3d) ============ -->
+<header class="hero" id="top">
+  <canvas id="bridge3d" aria-hidden="true"></canvas>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <span class="hero-badge"><i></i> Concept prototype · Hackathon demo</span>
+    <h1>Make Every <span class="grad">Transaction</span> Count</h1>
+    <p class="hero-sub">Turn everyday business activity into a clearer picture of financial readiness. CreditBridge helps newer sole proprietors, microbusinesses and first-time borrowers organise permissioned transactions into an explainable view of cash flow.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#demo">Try the Demo Dashboard
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost" href="#how">See How It Works</a>
+    </div>
+    <div class="trust-line" aria-label="Important limits">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Demo data only</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Educational indicator</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Not a credit score</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No lending decisions</span>
+    </div>
+
+    <div class="hero-glass" aria-label="Demo snapshot preview">
+      <div class="hg-top"><b>Demo snapshot · 3 months</b><span class="demo-tag">Demo data</span></div>
+      <div class="hg-grid">
+        <div><small>Total inflows</small><strong id="hgIn">—</strong></div>
+        <div><small>Total outflows</small><strong id="hgOut">—</strong></div>
+        <div><small>Net cash flow</small><strong class="pos" id="hgNet">—</strong></div>
+      </div>
+    </div>
+    <div class="hero-scroll">Scattered records → a clear profile</div>
+  </div>
+</header>
+
+<!-- ============ 2 · THE GAP (#gap) ============ -->
+<section id="gap">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">The Gap</span>
+      <h2>Capable owners, hard-to-show evidence</h2>
+      <p>The evidence is hard to show — CreditBridge targets the documentation gap, without assuming a thin file proves creditworthiness.</p>
+    </div>
+    <div class="grid3">
+      <article class="card rv">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+        <h3>Thin borrowing record</h3>
+        <p>Meaningful sales and expenses may exist, but little conventional borrowing history gives lenders limited context to work with.</p>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.9"/><path d="M4 21c1.4-3.6 4.4-5.4 8-5.4s6.6 1.8 8 5.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+        <h3>First-time borrowers</h3>
+        <p>Regular income or business activity can be documented even when repayment history is sparse — the activity is real, the file is thin.</p>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/><rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M15 7h4M7 15v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+        <h3>Scattered records</h3>
+        <p>Receipts, account entries and informal notes obscure trends when evidence is spread across sources and formats.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · WHY CURRENT PATHS MISS CONTEXT (#why) ============ -->
+<section class="alt" id="why" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Why Current Paths Miss Context</span>
+      <h2>Each existing view shows only part of the story</h2>
+    </div>
+    <div class="grid4">
+      <article class="card rv"><span class="num">01</span><h3 style="margin-top:10px">Thin credit files</h3><p>A file with little borrowing history says “unknown” — it cannot distinguish “no activity” from “plenty of activity, never borrowed.”</p></article>
+      <article class="card rv"><span class="num">02</span><h3 style="margin-top:10px">Raw transactions</h3><p>An unlabelled list of credits and debits hides the pattern: what is recurring, what is seasonal, and what is one-off.</p></article>
+      <article class="card rv"><span class="num">03</span><h3 style="margin-top:10px">Manual records</h3><p>Notebooks and spreadsheets can be accurate, but they are slow to verify, easy to lose, and hard to summarise consistently.</p></article>
+      <article class="card rv"><span class="num">04</span><h3 style="margin-top:10px">Alternative data</h3><p>Extra data sources can help — or can smuggle in weak proxies. Without explanation, neither the owner nor a reviewer can tell which.</p></article>
+    </div>
+    <div class="note-bar rv">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 4.6 3.4 7.7 8 9 4.6-1.3 8-4.4 8-9V6z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p><b>CreditBridge prepares and educates.</b> It does not bypass lender review or consumer protections, and it never presents its indicator as a credit score or an approval.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · HOW IT WORKS — 5-step journey (#how) ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">How It Works</span>
+      <h2>A simple, explainable journey</h2>
+      <p>Five steps, each one visible to the user. Click a step — nothing happens behind a curtain.</p>
+    </div>
+    <div class="stepper rv">
+      <div class="steps" id="steps" role="tablist" aria-label="How CreditBridge works">
+        <div class="fill" id="stepFill"></div>
+      </div>
+      <div class="step-panel" id="stepPanel" aria-live="polite"></div>
+      <div class="step-nav">
+        <button class="btn btn-outline btn-sm" id="stepPrev">← Previous</button>
+        <button class="btn btn-solid btn-sm" id="stepNext">Next step →</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 5 · INTERACTIVE DEMO DASHBOARD (#demo) ============ -->
+<section class="dash-sec" id="demo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker" style="color:var(--mint)">Interactive Demo Dashboard</span>
+      <h2>See the bridge in action</h2>
+      <p>A working prototype on fictional data. Every total below is calculated live from the transaction table — correct a category and watch the charts and indicator respond.</p>
+    </div>
+
+    <div class="dash rv">
+      <div class="dash-bar">
+        <div class="dash-who">
+          <div class="avatar" aria-hidden="true">A</div>
+          <div>
+            <h3 id="bizName">Asha's Tiffin Kitchen</h3>
+            <p id="bizSub">Fictional sole proprietor · sample business</p>
+          </div>
+          <span class="demo-tag" id="sourceTag">Demo data</span>
+        </div>
+        <div class="dash-actions">
+          <div class="seg" role="group" aria-label="Period">
+            <button id="per1" type="button">Last 1 month</button>
+            <button id="per3" type="button" class="on">Last 3 months</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="loadSample" type="button">Load Sample Data</button>
+          <button class="btn btn-primary btn-sm" id="uploadBtn" type="button">Upload CSV (demo)</button>
+          <input class="hidden-file" type="file" id="csvFile" accept=".csv,text/csv" aria-label="Upload a CSV file">
+        </div>
+      </div>
+
+      <div class="snap" id="snapCards"></div>
+
+      <div class="charts">
+        <div class="panel">
+          <h4>Monthly inflow vs outflow <span class="mini-tag">Demo</span></h4>
+          <p class="panel-sub">Money in (emerald) against money out (navy), per month in the selected period.</p>
+          <div id="barChart"></div>
+          <div class="legend"><span><i style="background:#10B981"></i>Inflows</span><span><i style="background:#0A1F2E"></i>Outflows</span></div>
+        </div>
+        <div class="panel">
+          <h4>Net cash-flow trend <span class="mini-tag">Demo</span></h4>
+          <p class="panel-sub">Inflows minus outflows each month. Above the line means more came in than went out.</p>
+          <div id="lineChart"></div>
+          <div class="legend" id="lineLegend"></div>
+        </div>
+        <div class="panel">
+          <h4>Category breakdown <span class="mini-tag">Demo</span></h4>
+          <p class="panel-sub">Share of total activity (absolute amounts) by category.</p>
+          <div class="donut-flex">
+            <div id="donutChart"></div>
+            <div class="legend" id="donutLegend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tx-panel">
+        <div class="tx-head">
+          <h4>Transactions <span class="demo-tag" style="margin-left:6px">Demo data</span></h4>
+          <div class="tx-tools">
+            <input type="search" id="txSearch" placeholder="Search transactions…" aria-label="Search transactions">
+            <select id="txFilter" aria-label="Filter transactions">
+              <option value="all">All transactions</option>
+              <option value="in">Inflows only</option>
+              <option value="out">Outflows only</option>
+              <option value="review">Needs review</option>
+            </select>
+            <button class="btn btn-outline btn-sm" id="exportBtn" type="button">Export summary</button>
+            <button class="btn btn-outline btn-sm" id="templateBtn" type="button">CSV template</button>
+          </div>
+        </div>
+        <p class="tx-hint">Categories are assigned by simple, documented keyword rules — no machine-learning claims. Amber rows are uncertain: pick the correct category and the dashboard recalculates instantly.</p>
+        <div class="tx-grid tx-cols" aria-hidden="true"><span>Date</span><span>Description</span><span style="text-align:right">Amount</span><span>Category (editable)</span><span>Confidence</span></div>
+        <div id="txList"></div>
+        <div class="tx-total" id="txTotal"></div>
+      </div>
+
+      <p id="dashFoot" style="color:#9FBBCB;font-size:13px;margin-top:18px"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · EXPLAIN THE INDICATOR (#indicator) ============ -->
+<section id="indicator">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Explain the Indicator, Not a Score</span>
+      <h2>Four visible parts, no black box</h2>
+      <p>The educational readiness indicator is built from the same demo transactions above. Each component shows its formula and the records underneath it — change the data and it moves.</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-overall rv">
+        <span class="demo-tag">Demo data</span>
+        <p style="margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)">Educational readiness indicator</p>
+        <div class="band" id="indBand">—</div>
+        <p id="indBandText">Calculated from the transactions currently shown in the demo dashboard.</p>
+        <div class="meter" aria-hidden="true"><i id="indMeter" style="width:0%"></i></div>
+        <div class="meter-scale"><span>Thin picture</span><span>Building</span><span>Clearer picture</span></div>
+        <p style="margin-top:16px" id="indAvg"></p>
+        <div class="disclaimer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4 2.5 20h19z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 10v4m0 3v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>This educational indicator is <b>not a credit score, credit decision, loan approval, or guarantee of access to credit.</b> Weights and thresholds are unvalidated placeholders for the prototype.</span>
+        </div>
+      </div>
+      <div id="compList" class="rv"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · TRUST, SAFETY & FAIRNESS (#trust) ============ -->
+<section class="alt" id="trust" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Trust, Safety &amp; Fairness</span>
+      <h2>Designed to be questioned</h2>
+      <p>Explicit permission, minimal collection, clear revocation and deletion. Never imply lender endorsement without explicit, verified agreements.</p>
+    </div>
+    <div class="grid5">
+      <article class="card rv"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 4.6 3.4 7.7 8 9 4.6-1.3 8-4.4 8-9V6z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Consent and control</h3><p>Nothing is imported without explicit permission. The user chooses the source, sees what was taken, and can revoke and delete.</p></article>
+      <article class="card rv"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.9"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div><h3>Incomplete records</h3><p>Coverage gaps are shown, not hidden. Missing months and uncertain labels stay visible so nobody over-reads a partial picture.</p></article>
+      <article class="card rv"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 20V10m6 10V4m6 16v-8m4 8H2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></div><h3>Categories &amp; seasonality</h3><p>Category logic is documented and user-correctable. A festival-season spike or a quiet month is labelled as context, not treated as a verdict.</p></article>
+      <article class="card rv"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 4v16M6 8l-3 6a3.5 3.5 0 0 0 6 0zM18 8l-3 6a3.5 3.5 0 0 0 6 0zM4 8h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Fairness</h3><p>No sensitive or weakly related proxies. Every component traces back to the user's own transactions, in plain language.</p></article>
+      <article class="card rv"><div class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.9"/></svg></div><h3>Security &amp; compliance</h3><p>Qualified privacy, security and legal review comes before any real-data or partner deployment. This prototype uses demo data only.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · ROADMAP & PARTNERS (#roadmap) ============ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">Roadmap &amp; Partners</span>
+      <h2>Hypotheses first, claims later</h2>
+      <p>Concept / prototype status. No users, revenue, traction or funding figures are claimed — those are <span class="tbd">[TBD]</span> until tested.</p>
+    </div>
+    <div class="road-grid">
+      <article class="road-card rv">
+        <h3>Hypotheses to test</h3>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Owners with thin files will correct uncertain categories when the reason is shown in plain language.</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>An explainable cash-flow summary reduces document back-and-forth in a first lender conversation.</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Showing missing-data caveats increases trust rather than reducing completion.</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Success measure: <span class="tbd">[success measure]</span></li>
+        </ul>
+      </article>
+      <article class="road-card rv">
+        <h3>Partner pathways</h3>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Community lenders — pilot partner: <span class="tbd">[pilot partner]</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Small-business support groups — target cohort: <span class="tbd">[target cohort]</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Bookkeeping platforms — data source: <span class="tbd">[data source]</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Financial education nonprofits</li>
+        </ul>
+      </article>
+      <article class="road-card rv">
+        <h3>Business models <span style="color:var(--muted);font-size:13px;font-weight:600">(hypotheses only)</span></h3>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Subscription for owners — pricing untested: <span class="tbd">[TBD]</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Institution-sponsored education</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Software partnerships with bookkeeping tools</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Users / revenue / funding: <span class="tbd">[TBD]</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="note-bar rv">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><path d="M12 8v5m0 3v.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+      <p><b>Validate before expanding.</b> Before scale or revenue claims: identify <span class="tbd">[pilot partner]</span>, <span class="tbd">[target cohort]</span>, <span class="tbd">[data source]</span>, and <span class="tbd">[success measure]</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · CLOSING CTA / JOIN THE WAITLIST (#join) ============ -->
+<section class="closing" id="join">
+  <div class="wrap">
+    <svg width="150" height="64" viewBox="0 0 150 64" fill="none" aria-hidden="true" style="margin-bottom:26px"><path d="M6 56 Q75 4 144 56" stroke="#10B981" stroke-width="4" stroke-linecap="round"/><path d="M6 56 H144" stroke="#6EE7B7" stroke-width="4" stroke-linecap="round"/><path d="M38 38 V56 M75 30 V56 M112 38 V56" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="38" r="4" fill="#F59E0B"/><circle cx="75" cy="30" r="4" fill="#6EE7B7"/><circle cx="112" cy="38" r="4" fill="#38BDF8"/></svg>
+    <h2>Make Financial Activity Legible</h2>
+    <p>A clearer story, kept in the user's hands. Better understanding can begin with activity already happening. Credit decisions remain with qualified lenders.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#demo">Try the Demo</a>
+      <a class="btn btn-ghost" href="#waitlist">Join the Pilot Waitlist</a>
+    </div>
+    <form class="waitlist" id="waitlist" novalidate>
+      <label for="wlEmail">Pilot waitlist — prototype form</label>
+      <div class="row" id="wlRow">
+        <input type="email" id="wlEmail" placeholder="you@example.com" autocomplete="email">
+        <button class="btn btn-primary btn-sm" type="submit" style="min-height:48px">Join waitlist</button>
+      </div>
+      <small id="wlNote">Prototype only: this form sends nothing and stores nothing beyond this tab. Real collection starts only with a pilot partner and a privacy review.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="brand" href="#top">
+          <svg width="30" height="21" viewBox="0 0 34 24" fill="none" aria-hidden="true"><path d="M2 20 Q17 2 32 20" stroke="#10B981" stroke-width="3" stroke-linecap="round"/><path d="M2 20 H32" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round"/><path d="M9 13.5 V20 M17 10 V20 M25 13.5 V20" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span>Credit<em>Bridge</em></span>
+        </a>
+        <p style="margin-top:10px">Make Every Transaction Count</p>
+        <p style="margin-top:6px"><span class="tbd">[Team names]</span> · <span class="tbd">[Contact]</span> · <span class="tbd">[Demo link]</span></p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#gap">The Gap</a><a href="#how">How It Works</a><a href="#demo">Demo Dashboard</a>
+        <a href="#indicator">The Indicator</a><a href="#trust">Trust</a><a href="#roadmap">Roadmap</a>
+      </nav>
+    </div>
+    <p class="foot-note">CreditBridge is a concept prototype built for a hackathon. All businesses, transactions and figures on this page are fictional demo data. The educational indicator is not a credit score, credit decision, loan approval, or guarantee of access to credit. No real user data is collected, no lender integration exists, and no machine-learning model is used — categorisation follows documented keyword rules that the user can correct.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- Scripts — load order matters: Three.js (CDN) → data → dashboard → 3D hero → main -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/hero3d.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
