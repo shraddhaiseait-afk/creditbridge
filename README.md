@@ -1,5 +1,7 @@
 # CreditBridge — Make Every Transaction Count
 
+**Live demo:** https://credit-bridge-alpha.vercel.app/
+
 CreditBridge helps newer sole proprietors, microbusinesses, and first-time
 borrowers turn permissioned transactions — or clearly-labelled sample data —
 into an organized, explainable picture of cash flow.
